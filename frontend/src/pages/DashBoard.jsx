@@ -1,16 +1,29 @@
-//import React from 'react'
+import React from 'react'
 //import Studentcard from '../components/Studentcard'
+import {Button} from "@/components/ui/button"
 import StudentForm from '../components/StudentForm'
 import StudentDetails from '@/components/StudentDetails'
 import{ useEffect,useState} from "react"
+import socket from "../services/socket";
 function DashBoard(){
-  const [students,setStudents]=useState([]);
+  //onst [students,setStudents]=useState([]);
   useEffect(()=>{
-    document.title="Student count"+students.length
-  },[students])
-const addStudent=(student)=>{
-  setStudents([...students,student])
-}
+    //Connect to backend
+    socket.on("connect",() =>{
+      console.log("Connected to server:",socket.id);
+    });
+    //check connection error
+    socket.on("conect_error",(error)=>{
+      console.log("Connection error:",error.message);
+    });
+
+    //Cleanup when componenets closes
+    return ()=>{
+      socket.off("connect");
+      socket.off("connect_error");
+    };
+    
+  },[]);
 
 
   return (
@@ -31,14 +44,10 @@ const addStudent=(student)=>{
 
     // </div>
     <>
+    <h4>Hi Students</h4>
     <h6>Dashboard </h6>
-    <p>Students count: {students.length} </p>
-    <StudentForm addOn={addStudent}/>
-    <>
-    {students.map((s,index)=>(
-      <StudentDetails key={index} {...s} />
-))}
-</>
+   
+    
 
     </>
   )

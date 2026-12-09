@@ -12,6 +12,10 @@ import Students from './components/Students'
 import Settings from './components/Settings'
 import Crash from './pages/Crash'
 import ErrorBoundary from './components/ErrorBoundary'
+import Register from './pages/Register'
+import Login from './pages/Login'
+import AIChatbot from "./components/AIChatbot";
+
 
 
 const App = () => {
@@ -27,6 +31,10 @@ const App = () => {
         <Route path = "/students" element = {<Students/>}/>
         <Route path = "/settings" element = {<Settings/>}/>
         <Route path = "/crash" element = {<Crash/>}/>
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/AIChatbot" element={<AIChatbot/>}/>
+           
       </Routes>
       </ErrorBoundary>
       {/* <DashBoard/> */}
@@ -40,3 +48,5 @@ const App = () => {
   )
 }
 export default App
+
+

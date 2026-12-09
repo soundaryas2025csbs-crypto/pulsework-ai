@@ -11,6 +11,7 @@ const Sidebar = () => {
         <Link to="/students" className = "mt-3">Students</Link><br></br>
         <Link to="/settings" className = "mt-3">Settings</Link><br></br>
         <Link to="/crash" className = "mt-3">Crash Test</Link><br></br>
+        <Link to ="/AIChatbot" className = "mt-3">AIChatbot</Link>
 
         </div>
     )
