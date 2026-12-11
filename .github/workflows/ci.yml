@@ -10,6 +10,8 @@ on:
       - main
 
 jobs:
+
+  # 1. Frontend Build
   frontend-build:
     name: Frontend Build
     runs-on: ubuntu-latest
@@ -38,6 +40,7 @@ jobs:
           VITE_API_URL: https://pulsework-ai-1-eke3.onrender.com
           VITE_SOCKET_URL: https://pulsework-ai-1-eke3.onrender.com
 
+  # 2. Backend Tests
   backend-test:
     name: Backend Tests
     runs-on: ubuntu-latest
@@ -55,9 +58,12 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24.9.0
           cache: npm
           cache-dependency-path: backend/package-lock.json
+
+      - name: Check Node version
+        run: node -v
 
       - name: Install backend packages
         run: npm ci
