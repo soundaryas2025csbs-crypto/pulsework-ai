@@ -37,34 +37,34 @@ jobs:
         env:
           VITE_API_URL: https://pulsework-ai-1-eke3.onrender.com
           VITE_SOCKET_URL: https://pulsework-ai-1-eke3.onrender.com
-# 2. Backend tests
-backend-test:
-  name: Backend Tests
-  runs-on: ubuntu-latest
 
-  needs: frontend-build
+  backend-test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
 
-  defaults:
-    run:
-      working-directory: backend
+    needs: frontend-build
 
-  steps:
-    - name: Get project code
-      uses: actions/checkout@v4
+    defaults:
+      run:
+        working-directory: backend
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 22
-        cache: npm
-        cache-dependency-path: backend/package-lock.json
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
 
-    - name: Install backend packages
-      run: npm ci
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
 
-    - name: Run backend tests
-      run: npm test
-      env:
-        MONGO_URI: ${{ secrets.MONGO_URI }}
-        JWT_SECRET: ${{ secrets.JWT_SECRET }}
-        NODE_ENV: test
+      - name: Install backend packages
+        run: npm ci
+
+      - name: Run backend tests
+        run: npm test
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          NODE_ENV: test
